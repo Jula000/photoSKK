@@ -1,26 +1,139 @@
-@import "tailwindcss";
-
+/* THEME VARIABLES FIRST */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light;
+  --background: #f8f9fa;
+  --textColor: #212529;
+  --textColor2: #343a40;
+  --textColor3: #495057;
+  --highlights: #e9ecef;
+  --vignette-color: #f8f9fa;
+  --neon-text: white;
+  --neon-glow: #f8f9fa;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #212529;
+    --textColor: #f8f9fa;
+    --textColor2: #e9ecef;
+    --textColor3: #e9ecef;
+    --highlights: #343a40;
+    --vignette-color: #212529;
+    --neon-text: #white;
+    --neon-glow: #f8f9fa;
   }
 }
 
+@theme inline {
+  --color-textColor2: var(--textColor);
+  --color-textColor2: var(--textColor2);
+  --color-textColor3: var(--textColor3);
+  --gont-geist: var(--font-geist);
+}
+
+/* TAILWIND */
+@import "tailwindcss";
+
+/* BASE */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--textColor);
+  margin: 0;
+  padding: 0;
+  font: var(--font-lengineer);
+}
+
+/* Container */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+} /* Buttons */
+.btn-primary {
+  background-color: #fff;
+  color: #000;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.btn-primary:hover {
+  opacity: 0.9;
+}
+.btn-secondary {
+  background-color: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.btn-secondary:hover {
+  background-color: #fff;
+  color: #000;
+}
+.font-lengineer {
+  font-family: var(--font-lengineer);
+}
+.font-edu {
+  font-family: var(--font-edu);
+}
+.font-manrope {
+  font-family: var(--font-manrope);
+}
+@font-face {
+  font-family: "Coral Pixels";
+  src: url("/fonts/CoralPixels-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.font-coral {
+  font-family: "Coral Pixels", sans-serif;
+}
+.logo-mask {
+  mask-image: url("/logo.png");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-image: url("/logo.png");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.neon-logo {
+  color: var(--neon-text);
+  text-shadow: 0 0 4px var(--neon-glow), 0 0 8px var(--neon-glow),
+    0 0 16px var(--neon-glow), 0 0 32px var(--neon-glow),
+    0 0 64px var(--neon-glow);
+  animation: neon-flicker 3s infinite ease-in-out;
+}
+@keyframes neon-flicker {
+  0%,
+  18%,
+  22%,
+  25%,
+  53%,
+  57%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 2px var(--neon-glow), 0 0 4px var(--neon-glow),
+      0 0 8px var(--neon-glow), 0 0 16px var(--neon-glow),
+      0 0 32px var(--neon-glow);
+  }
+
+  20%,
+  24%,
+  55% {
+    opacity: 0.4;
+    text-shadow: 0 0 1px var(--neon-glow), 0 0 2px var(--neon-glow),
+      0 0 4px var(--neon-glow);
+  }
+
+  56% {
+    opacity: 0.1;
+    text-shadow: none;
+  }
 }
